@@ -14,8 +14,13 @@ LINE = (
 )
 
 
+def resolve_output_dir() -> Path:
+    """Output dir from the environment, never relative to the cwd."""
+    return Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+
+
 def main() -> None:
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir = resolve_output_dir()
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
 
